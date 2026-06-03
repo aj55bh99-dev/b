@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhumika</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Poppins:wght=300;400;600&display=swap');
+
+        :root {
+            --primary-pink: #ff7597;
+            --dark-pink: #e05275;
+            --light-pink: #ffe3e8;
+            --bg-gradient: linear-gradient(135deg, #ffe3e8 0%, #ffc0cb 100%);
+            --white: #ffffff;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- Global Floating Hearts --- */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -20px;
+            color: var(--primary-pink);
+            font-size: 20px;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Audio Controls --- */
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: none; 
+        }
+
+        .btn-music {
+            background: var(--white);
+            border: 2px solid var(--primary-pink);
+            color: var(--dark-pink);
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 117, 151, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-music:hover {
+            background: var(--primary-pink);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* --- Base Page Setup --- */
+        .screen {
+            display: none;
+            width: 92%;
+            max-width: 580px;
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(224, 82, 117, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .screen.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-size: 0.98rem;
+            text-align: justify;
+        }
+
+        .center-p {
+            text-align: center;
+        }
+
+        /* --- Custom Line unique to each page --- */
+        .page-footer-line {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--dark-pink);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-top: 1px dashed var(--primary-pink);
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        /* --- Glassmorphic Buttons --- */
+        .btn-prime {
+            background: var(--primary-pink);
+            color: var(--white);
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 117, 151, 0.4);
+            transition: all 0.3s ease;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        .btn-prime:hover {
+            background: var(--dark-pink);
+            box-shadow: 0 0 25px rgba(224, 82, 117, 0.7);
+            transform: translateY(-2px);
+        }
+
+        /* --- Password Screen --- */
+        #password-screen input {
+            width: 100%;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border: 2px solid var(--light-pink);
+            border-radius: 50px;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        #password-screen input:focus {
+            border-color: var(--primary-pink);
+        }
+
+        .error-msg {
+            color: var(--dark-pink);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .typewriter {
+            min-height: 40px;
+            font-weight: 600;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+
+        /* --- Envelope Animation --- */
+        .envelope-wrapper {
+            margin: 30px auto;
+            position: relative;
+            width: 150px;
+            height: 100px;
+            background: #f7a3b7;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-top: 60px solid var(--dark-pink);
+            transform-origin: top;
+            transition: transform 0.4s ease 0.2s, z-index 0.2s;
+            z-index: 3;
+        }
+
+        .envelope-paper {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 130px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 5px;
+            z-index: 2;
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 75px solid #ffb1c1;
+            border-right: 75px solid #ffb1c1;
+            border-bottom: 50px solid #ffb1c1;
+            z-index: 4;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .envelope-paper {
+            transform: translateY(-50px);
+            z-index: 2;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark-pink);
+            font-weight: 600;
+            text-decoration: none;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            transition: opacity 0.3s;
+        }
+
+        .instagram-link:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 480px) {
+            .screen {
+                padding: 25px 18px;
+            }
+            h1, h2 {
+                font-size: 2.1rem;
+            }
+            p {
+                font-size: 0.92rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Configured for Teri Aahat -->
+    <audio id="romantic-bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-control" id="audioBox">
+        <button class="btn-music" onclick="toggleMusic()" id="musicBtn">
+            <span>🎵</span> Play: Teri Aahat
+        </button>
+    </div>
+
+    <div class="heart-container" id="heartContainer"></div>
+
+    <!-- 1. Password Screen -->
+    <div class="screen active fade-in" id="password-screen">
+        <h2>Welcome</h2>
+        <p class="center-p" style="font-size: 0.9rem; color: #888; margin-bottom: 20px;">Please enter the passcode to continue</p>
+        <input type="password" id="passInput" placeholder="Enter Password Here" maxlength="10">
+        <div class="error-msg" id="errorMsg">Galat password hai. Ek baar check karo.</div>
+        <button class="btn-prime" onclick="checkPassword()">Verify</button>
+    </div>
+
+    <!-- 2. Welcome Screen -->
+    <div class="screen" id="welcome-screen">
+        <h1>Hello Bhumika ✨</h1>
+        <div class="typewriter" id="typewriter-text"></div>
+        <p class="center-p">Aapke liye ek chota sa paigaam hai. Please is lifafe ko open kijiye...</p>
+        
+        <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+            <div class="envelope-flap"></div>
+            <div class="envelope-paper">❤️</div>
+            <div class="envelope-front"></div>
+        </div>
+        
+        <button class="btn-prime" id="welcomeNext" onclick="nextPage('page1')" style="display: none; margin-top: 20px;">Aage Padhiye</button>
+    </div>
+
+    <!-- 3. Page 1: Sorry Bhumika -->
+    <div class="screen" id="page1">
+        <h2>Sorry Bhumika</h2>
+        <p>Bhumika, Mujhe pata hai ki maine bahut galtiyan ki hain. Shayad meri kuch baatein, mere kuch reactions aur mere kuch decisions ne tumhe hurt kiya hai. Main har us pal ke liye dil se sorry bolta hoon jahan meri wajah se tumhe dukh hua.</p>
+        <p>Sabse badi baat jiske liye main maafi maangna chahta hoon, woh yeh hai ki main kai baar tumhare texts aur tumhari baaton ko galat samajh leta tha. Main tumhari feelings ko waise samajh nahi paata tha jaise mujhe samajhna chahiye tha. Aur phir bina poori baat samjhe tumhe hi galat samajh baithta tha.</p>
+        <p>Aaj sochta hoon toh lagta hai ki mujhe pehle tumhe samajhna chahiye tha, tumhari baat ko mehsoos karna chahiye tha, na ki turant apni soch bana leni chahiye thi.</p>
+        <p>Aur haan, har us rok-tok ke liye bhi sorry jo maine kabhi tum par ki. Shayad woh tumhe pasand nahi thi, aur shayad us wajah se tumhe bura bhi laga. Lekin dil se bataun, mera maksad kabhi tumhe control karna ya tumhari freedom chheenna nahi tha.</p>
+        <p>Main bas itna chahta tha ki tum hamesha safe raho aur un logon se door raho jinke baare mein main kuch aisi baatein jaanta tha jo shayad tum nahi jaanti thi. Ho sakta hai mera tareeka galat tha, lekin meri fikr aur meri niyat kabhi galat nahi thi.</p>
+        <p>Main perfect nahi hoon, aur shayad aaj bhi bahut si kamiyaan hain mujh mein. Lekin ek baat sach hai — meri feelings kabhi fake nahi thi.</p>
+        <p>Bas ek baar meri baat ko meri nazar se nahi, mere dil se mehsoos karne ki koshish karna. ❤️</p>
+        
+        <div class="page-footer-line">"Galtiyan meri thi, par jazbaat hamesha sachhe the..."</div>
+        <button class="btn-prime" onclick="nextPage('page2')">Next</button>
+    </div>
+
+    <!-- 4. Page 2: Family Ke Liye -->
+    <div class="screen" id="page2">
+        <h2>Family Ke Liye</h2>
+        <p>Bhumika, Main tumhari family ki respect karta hoon aur hamesha karta rahunga. Shayad maine kabhi is baat ko khul kar express nahi kiya, lekin dil se main tumhari family aur apni family dono ki bahut izzat karta hoon.</p>
+        <p>Main maanta hoon ki kai baar main galat bhi raha hoon, kai situations mein meri soch ya mera behaviour sahi nahi tha. Lekin itna mujhe lagta hai ki tum bhi jaanti ho ki maine kabhi kisi ki beizzati ya disrespect karne ki niyat nahi rakhi.</p>
+        <p>Mahadev se meri prarthana hai ki tum aur tumhari family hamesha khush raho, sehatmand raho aur har mushkil se bahar niklo.</p>
+        <p>Aur rahi baat us din ki, jab tumne mujhe apne papa ke baare mein bataya aur phir jo bhi hamare beech baatein hui... uske baad tumne mujhe reason diya ki tum apni family ko choose karna chahti ho aur mujhe chhod kar aage badhna chahti ho.</p>
+        <p>Sach kahun toh mujhe kabhi is baat se problem nahi thi ki tumne apni family ko mere se upar rakha. Agar main tumhari jagah hota, toh shayad main bhi wahi karta. Family hum sabki zindagi ka sabse important hissa hoti hai.</p>
+        <p>Bas meri takleef itni si thi ki hamare beech jo feelings thi, jo emotions the, unhe itni jaldi khatam hote dekhna mere liye aasaan nahi tha.</p>
+        <p>Main nahi chahta ki tum kisi pressure mein aao ya apna decision badlo. Main bas itna chahta hoon ki tum khush raho, apni life mein aage badho aur is phase se mazboot bankar niklo.</p>
+        <p>Aur ek baat jo shayad maine kabhi theek se nahi kahi... I really want to see you happy. Chahe main tumhari life ka hissa rahun ya na rahun, meri dua hamesha yahi rahegi ki tum muskurati raho, apne sapne poore karo aur zindagi tumhe woh sab de jo tum deserve karti ho.</p>
+        <p>Aur haan... I Love You. Yeh sirf ek sentence nahi hai, balki woh feeling hai jo aaj bhi mere dil mein utni hi sach hai jitni pehle thi. ❤️</p>
+        
+        <div class="page-footer-line">"Aapki khushi parivar se hai, aur meri khushi aap se..."</div>
+        <button class="btn-prime" onclick="nextPage('page3')">Next</button>
+    </div>
+
+    <!-- 5. Page 3: Dil Ki Baat -->
+    <div class="screen" id="page3">
+        <h2>❤️ Dil Ki Baat ❤️</h2>
+        <p>Bhumika, Mujhe pata hai ki jo main kehne ja raha hoon, shayad thoda ajeeb lage, lekin main dil se yeh baat tum tak pahunchana chahta hoon.</p>
+        <p>Jab se hamara relationship shuru hua tha, tab se lekar aaj tak hamare beech kai baar ladai hui. Shayad 5–6 baar ya usse bhi zyada. Har baar kisi na kisi baat par hum dono ke beech misunderstanding hui. Lekin ek cheez maine har baar ki... Main har baar tumhe manane ki koshish karta raha.</p>
+        <p>Isliye nahi ki mujhe lagta tha ki tum turant maan jaogi, balki isliye kyunki mujhe lagta tha ki hamara rishta itna important hai ki uske liye koshish karna zaroori hai. Aur aaj bhi main wahi kar raha hoon.</p>
+        <p>Main aaj bhi tumhe samjhane ki koshish kar raha hoon, kyunki mere liye tum sirf ek insaan nahi ho, balki meri zindagi ka ek bahut khaas hissa ho.</p>
+        <p>Main yeh nahi keh raha ki sab kuch perfect ho jayega. Main yeh bhi nahi keh raha ki future mein kabhi koi problem nahi aayegi. Lekin main itna zaroor keh sakta hoon ki agar humein ek aur mauka mila, toh main pehle se zyada samajhdar, zyada responsible aur zyada careful rahunga.</p>
+        <p>Main tumhe shikayat ka mauka nahi dena chahta. Main tumhari baaton ko samajhne ki poori koshish karunga. Aur sabse zaroori baat... Main tumhari respect hamesha waise hi karunga jaise aaj karta hoon.</p>
+        
+        <div class="page-footer-line">"Rishta bachaane ki koshish aakhri saas tak rahegi..."</div>
+        <button class="btn-prime" onclick="nextPage('page4')">Next</button>
+    </div>
+
+    <!-- 6. Page 4: Come Back Bhumika -->
+    <div class="screen" id="page4">
+        <h2>❤️ Come Back Bhumika ❤️</h2>
+        <p class="center-p" style="font-style: italic; font-weight: 600; color: var(--dark-pink); font-size: 1.1rem; text-align: center;">"There are hundreds of things to love in this world, but I chose only you."</p>
+        <p>Main tumhe force nahi kar raha. Main tumhare decision ki respect karta hoon. Lekin main apne dil ki baat chhupa bhi nahi sakta. Sach yeh hai ki main tumhe bahut pyaar karta hoon.</p>
+        <p>Aur yeh pyaar kisi zarurat ki wajah se nahi hai. Main tumhe isliye nahi rok raha kyunki mujhe akela lagta hai. Main tumhe isliye nahi bula raha kyunki mujhe kisi ki zarurat hai. Main tumhe isliye yaad karta hoon kyunki tum meri zindagi mein ek aisi jagah bana chuki ho jise main ignore nahi kar sakta.</p>
+        <p>Main jaanta hoon ki abhi tumhari life mein bahut kuch chal raha hai. Main yeh bhi samajhta hoon ki family tumhare liye sabse pehle aati hai. Aur sach kahun toh mujhe is baat se kabhi problem nahi thi. Bas itna tha ki meri bhi kuch feelings thi... Aur aaj bhi hain.</p>
+        <p>Agar kabhi tumhe lage ki hum phir se baat kar sakte hain... Agar kabhi tumhe lage ki hum ek nayi shuruaat kar sakte hain... Toh main yahin rahunga.</p>
+        <p>Aur agar tumhara faisla kuch aur ho... Tab bhi main tumhari respect karunga aur tumhari khushi ki dua karunga. Lekin aaj, is pal, dil se sirf itna kehna chahta hoon— I Love You.</p>
+        <p>Aur agar kabhi mumkin ho... Come Back Bhumika. ❤️</p>
+        <p class="center-p" style="font-weight: 600; text-align: center; margin-top: 15px;">— Ajay ❤️</p>
+        
+        <div class="page-footer-line">"Mera kal bhi tum thi, mera aaj bhi tum ho."</div>
+        <button class="btn-prime" onclick="nextPage('final-screen')">Next</button>
+    </div>
+
+    <!-- 7. Final Screen -->
+    <div class="screen" id="final-screen">
+        <h2>Thank You ✨</h2>
+        <p class="center-p">Bhumika,
+
+Aaj maine jo bhi kaha, jo bhi baatein tumse ki, agar ho sake toh unhe ek bure sapne ki tarah bhool jaana. Shayad meri tarah woh bhi ek bura sapna tha jo aaj tumhari zindagi mein aana tha aur aa gaya.
+
+Mujhe pata hai ki kuch cheezein bhoolna itna aasaan nahi hota. Shayad yeh din bhi kabhi poori tarah nahi bhulega, kyunki yeh meri birthday wali date bhi hai aur aaj bahut kuch hua hai.
+
+Lekin main tumhe ek baat ki guarantee deta hoon...
+
+Aaj ke baad aisa kuch dobara nahi hoga.
+
+Kyuki na woh insaan waise react karega aur na hi woh insaan waise baatein karega.
+
+Yeh baat main isliye clear kar raha hoon kyunki mujhe laga ki tum yeh deserve karti ho jaanne ke liye.
+
+Isliye nahi ki mujhe umeed hai ki tum wapas aa jaogi.
+
+Balki isliye kyunki kuch feelings aisi thi jo main WhatsApp, Snapchat ya kisi bhi message mein kabhi theek se bata nahi paaya.
+
+Aaj bas unhe keh dena chahta hoon.
+
+Ek baat aur...
+
+Main jaanta hoon ki tumne kai baar mujhe bachane ki koshish ki.
+
+Tum nahi chahti thi ki main un baaton mein padun jo tumhare ghar mein chal rahi thi.
+
+Tum nahi chahti thi ki meri wajah se tumhari problems aur badh jaayein.
+
+Aaj bhi mujhe lagta hai ki tumne jo bhi kiya, apni jagah sahi soch kar hi kiya.
+
+Sach kahun toh mujhe aaj bhi yeh lagta hai ki tum galat nahi ho.
+
+Aur shayad isi wajah se main tumse kabhi nafrat nahi kar paunga.
+
+Ho sakta hai main tumhari life ka best part na raha hoon.
+
+Lekin main hamesha tumhari life ka woh part rahunga jo dil se tumhari khushi chahta tha.
+
+Aur aaj se...
+
+Main tumhara dost bankar sign off kar raha hoon.
+
+Main apne liye nahi...
+
+Tumhari khushi ke liye jeena seekhunga.
+
+Bas itna yaad rakhna...
+
+Kisi kone mein ek insaan hamesha tumhare liye dua karta rahega.
+
+— APP KE CUTE IS PRINCES
+❤️
+Is website ko dekhne ke liye aur meri baaton ko sunne ke liye aapka bohot shukriya. Aapki zindagi hamesha khushiyon se bhari rahe.</p>
+        
+        <a href="https://instagram.com/Aja.ydhakad" target="_blank" class="instagram-link">
+            📸 @Aja.ydhakad
+        </a>
+        <br><br>
+        <div class="page-footer-line">"Hamesha khush rehna, yahi dua hai..."</div>
+        <button class="btn-prime" onclick="finishSession()">Finish</button>
+    </div>
+
+    <script>
+        const CORRECT_PASS = "7354976113";
+        const music = document.getElementById('romantic-bg-music');
+        const musicBtn = document.getElementById('musicBtn');
+        const audioBox = document.getElementById('audioBox');
+
+        function createHearts() {
+            const container = document.getElementById('heartContainer');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 400);
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passInput').value;
+            const error = document.getElementById('errorMsg');
+            
+            if (input === CORRECT_PASS) {
+                error.style.display = 'none';
+                audioBox.style.display = 'block'; 
+                nextPage('welcome-screen');
+                music.play().then(() => {
+                    musicBtn.innerHTML = "⏸️ Pause: Teri Aahat";
+                }).catch(() => {});
+                startTypewriter();
+            } else {
+                error.style.display = 'block';
+            }
+        }
+
+        function nextPage(nextScreenId) {
+            const currentActive = document.querySelector('.screen.active');
+            const nextScreen = document.getElementById(nextScreenId);
+
+            if (currentActive) {
+                currentActive.classList.remove('fade-in');
+                
+                setTimeout(() => {
+                    currentActive.classList.remove('active');
+                    
+                    nextScreen.classList.add('active');
+                    setTimeout(() => {
+                        nextScreen.classList.add('fade-in');
+                        nextScreen.scrollTop = 0; 
+                    }, 50); 
+                }, 500); 
+            }
+        }
+
+        function startTypewriter() {
+            const text = "Aap mere liye bohot khaas ho...";
+            let i = 0;
+            const element = document.getElementById('typewriter-text');
+            element.innerHTML = "";
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                }
+            }
+            setTimeout(type, 600);
+        }
+
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            if(!envelope.classList.contains('open')) {
+                envelope.classList.add('open');
+                setTimeout(() => {
+                    document.getElementById('welcomeNext').style.display = 'inline-block';
+                }, 800);
+            }
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerHTML = "⏸️ Pause: Teri Aahat";
+            } else {
+                music.pause();
+                musicBtn.innerHTML = "🎵 Play: Teri Aahat";
+            }
+        }
+
+        function finishSession() {
+            document.body.innerHTML = `
+                <div style="text-align:center; color: #e05275; font-family:'Dancing Script', cursive; font-size: 3rem; padding: 50px; z-index:1001;">
+                    Khush Raho Hamesha... ❤️
+                </div>
+            `;
+        }
+
+        window.onload = () => {
+            createHearts();
+        };
+    </script>
+</body>
+</html>
